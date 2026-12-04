@@ -704,7 +704,7 @@ function home(){cur='home';nav();
   ${T("cmp()",'cmp','المقارنات','كل الفروق في جداول')}
   ${T("gloss()",'book','القاموس','كل مصطلح ومعناه ومكانه')}
  </div>
- <div class="credit">تم تصميم هذا الموقع عن طريق <b>مهند عبدالحي</b> ورفعه على <b class="en">GitHub</b></div>
+ <div class="credit">تم تصميم هذا الموقع عن طريق <b>مهند عبدالحي</b></div>
  <div class="foot">Medicinal Lab · PG-113 · Practical<br><button class="reset" onclick="resetAll(this)">مسح التقدم والبدء من جديد</button></div></div>`}
 function resetAll(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='دوس تاني للتأكيد';setTimeout(()=>{b.dataset.c='';b.textContent='مسح التقدم والبدء من جديد'},3000);return}
  const keep={intro:1,mode:S.mode};Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,{seen:{},weak:{},best:null,les:{},box:{},xp:0,ess:{}},keep);save();hdr();home();toast('اتمسح التقدم')}
