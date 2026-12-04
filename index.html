@@ -752,7 +752,8 @@ function home(){cur='home';nav();
   ${T("go('draw')",'draw','الرسم','34 رسمة، والـ labels اللي تكتبها على كل واحدة، وامتحان رسم بنفس شكل اللجنة: 3 أسئلة × رسمتين','go wide')}
   ${T("go('weak')",'weak','أخطائي',`${nWeak()} سؤال محفوظ. اعمل امتحان عليهم لوحدهم، واللي تجاوبه صح بيتشال`,'go wide')}
  </div>
- <button class="go h featy" style="margin-top:14px" onclick="rushMenu()"><div class="ic">${IC.bolt}</div><div style="flex:1"><b>لعبة اعرفها بسرعة (Spot Rush)</b><span>الصورة تظهر وانت تختار اسمها قبل الوقت ما يخلص. سلاسل، ونقط مضاعفة، و3 قلوب</span></div></button>
+ <button class="go h feat" style="margin-top:14px" onclick="lgMenu()"><div class="ic">${IC.learn}</div><div style="flex:1"><b>اتعلّم وثبّت (لو لسه مذاكرتش)</b><span>بيعرّفك كل صورة واسمها وعلامتها، وبعد كل 3 يسألك عليهم. اللي تغلط فيه يرجعلك لحد ما تحفظه</span></div></button>
+ <button class="go h featy" style="margin-top:10px" onclick="rushMenu()"><div class="ic">${IC.bolt}</div><div style="flex:1"><b>لعبة اعرفها بسرعة (Spot Rush)</b><span>الصورة تظهر وانت تختار اسمها قبل الوقت ما يخلص. سلاسل، ونقط مضاعفة، و3 قلوب</span></div></button>
  <h2 class="sec">إضافات</h2><p class="sub" style="margin-bottom:12px">ركّز فيها على وصف الأوراق والتشريح والفروق بين الـ Dicot والـ Monocot.</p>
  <div class="bento">
   ${T("leafLab()",'leaf','وصف الأوراق','الـ 7 صفات (Shape، Apex، Margin، Base، Venation، Surface، Texture) بأنواعها وصورها، وامتحان عليهم','go wide featy')}
@@ -885,6 +886,43 @@ function rend(){clearInterval(RT);S.rush=S.rush||{};const nb=!S.rush[R.k]||R.sco
  <p class="sub">${nb&&R.score>0?'رقم قياسي جديد!':'أحسن نتيجة: '+S.rush[R.k]} · أطول سلسلة صح: <b class="en">${R.best}</b> · عرفت <b class="en">${R.i-R.miss.length}</b> صورة</p>
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" onclick="rush('${R.k}')">العب تاني</button><button class="btn" onclick="rushMenu()">سكشن تاني</button></div></div>
  ${R.miss.length?`<h2 class="sec">اللي غلطت فيه</h2>`+R.miss.map(q=>`<div class="rvw"><img src="${img(q.id)}" alt=""><div><b class="en" style="color:var(--ok)">${esc(q.a)}</b><div class="sub" style="font-size:13px">${esc(q.why||'')}</div></div></div>`).join(''):''}</div>`}
+
+/* ================= LEARN GAME (teach → recall) ================= */
+let LG=null;
+function lgMenu(){cur='home';nav();window.scrollTo(0,0);const done=S.lg||{};
+ app.innerHTML=`<div class="view"><div class="row" style="margin-bottom:12px"><button class="btn sm" onclick="go('home')">→ الرئيسية</button></div>
+ <span class="eyebrow">Learn mode</span><h1>اتعلّم وثبّت</h1>
+ <p class="sub">مش امتحان. الموقع بيعرّفك الصورة واسمها وعلامتها الأول، وبعد كل 3 صور جديدة يسألك عليهم على طول عشان يثبتوا. اللي تغلط فيه بيرجعلك تاني لحد ما تحفظه. مفيش وقت ومفيش خسارة.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:16px">
+ ${[1,2,3,4,5,6,7,8].map(s=>`<button class="go" onclick="lgo(${s})"><div class="ic"><b class="en" style="font:800 17px var(--fe);color:${done[s]?'var(--ok)':'var(--gold)'}">${done[s]?'✓':s}</b></div><div><b>${SECN[s].split(' · ')[1]}</b><span>${rushPool(s).length} حاجة${done[s]?' · خلصته':''}</span></div></button>`).join('')}</div></div>`}
+function lgo(s){const P=rushPool(s).map(it=>it.f?{f:it.f,i:it.i,key:it.f.id+'|'+it.i}:{p:it.p,key:it.p.id});
+ // labeled figures: keep parts of same figure together, in natural order
+ P.sort((a,b)=>(a.f?a.f.id:'~'+a.key).localeCompare(b.f?b.f.id:'~'+b.key)||((a.i||0)-(b.i||0)));
+ LG={s,news:P,queue:[],learned:0,total:P.length,stage:'teach',cur:null,batch:[],right:0};lstep()}
+function lteach(it){if(it.f){const l=it.f.labs[it.i];return {img:figHTML(it.f,it.i),name:l.n,ar:l.ar,ctx:it.f.t,fx:FN[l.n.toLowerCase()]}}
+ return {img:`<img src="${img(it.p.id)}" style="width:100%;max-height:44vh;object-fit:contain;display:block;margin:auto;border-radius:8px" alt="">`,name:it.p.n,ar:it.p.ar,ctx:it.p.kind=='draw'?'رسمة':'صورة معمل',fx:[it.p.q2.q,it.p.q2.a]}}
+function lstep(){window.scrollTo(0,0);
+ if(LG.stage=='teach'&&(LG.batch.length>=3||!LG.news.length)&&LG.batch.length){LG.stage='recall';LG.queue=shuf(LG.batch.slice());LG.batch=[]}
+ if(LG.stage=='recall'&&!LG.queue.length)LG.stage='teach';
+ if(LG.stage=='teach'&&!LG.news.length){S.lg=S.lg||{};S.lg[LG.s]=1;save();confetti();
+  app.innerHTML=`<div class="view"><div class="card res"><h2>خلصت ${SECN[LG.s]}</h2><p class="sub">اتعلّمت ${LG.total} حاجة، وجاوبت ${LG.right} مرة صح.</p><div class="row" style="justify-content:center;margin-top:14px">${LG.s<8?`<button class="btn pri" onclick="lgo(${LG.s+1})">السكشن اللي بعده</button>`:''}<button class="btn" onclick="cfg.sc=${LG.s};cfg.n=Math.min(12,secMax(${LG.s}));S.mode='type';startExam()">امتحنّي عليه بالكتابة</button><button class="btn" onclick="lgMenu()">السكاشن</button></div></div></div>`;return}
+ const p=Math.round(LG.learned/LG.total*100);
+ const top=`<div class="row" style="margin-bottom:8px"><button class="btn sm" onclick="lgMenu()">→ السكاشن</button><div style="flex:1"><div class="bar"><i style="width:${p}%"></i></div></div><span class="en sub">${LG.learned}/${LG.total}</span></div>`;
+ if(LG.stage=='teach'){const it=LG.news.shift();LG.batch.push(it);const t=lteach(it);
+  app.innerHTML=`<div class="view">${top}<span class="pill y">جديد · اتعلّم</span>
+  <div class="stn" style="margin-top:10px"><div class="stage" style="position:relative;top:0">${t.img}</div>
+  <div class="card" style="border-color:color-mix(in srgb,var(--gold) 45%,transparent)"><div class="sub" style="font-size:12.5px">${esc(t.ctx)}</div><h2 class="en" style="text-align:left;font-size:24px;margin-top:4px">${esc(t.name)}</h2>
+  <p style="margin-top:6px;font-size:16px">${esc(t.ar)}</p>${t.fx?`<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2);direction:ltr;text-align:left;font:500 14px var(--fe)"><span class="sub">${esc(t.fx[0])}</span><br><b>${esc(t.fx[1])}</b></div>`:''}
+  <p class="sub" style="margin-top:10px;font-size:13px">قول الاسم بصوت عالي مرة، وبعدين كمّل.</p><button class="btn pri" style="width:100%;margin-top:8px" onclick="LG.learned++;lstep()">حفظتها، اللي بعدها</button></div></div></div>`;
+  if(it.f)document.querySelectorAll('.mk').forEach((m,j)=>{m.onclick=null;if(j!=it.i)m.querySelector('span').style.opacity=.3});return}
+ const it=LG.queue.shift();LG.cur=it;const q=it.f?q1fig(it.f,it.i):q1pic(it.p);LG.q=q;
+ app.innerHTML=`<div class="view">${top}<span class="pill g">ثبّت · فاكرها؟</span>
+ <div class="stn" style="margin-top:10px"><div class="stage" style="position:relative;top:0">${lteach(it).img}</div>
+ <div><div class="qn" style="font:700 13px var(--fd);color:var(--ac);margin-bottom:8px">${it.f?'اسم الجزء المنوّر؟':'دي إيه؟'}</div><div class="ropts">${q.o.map((o,n)=>`<button class="opt" id="lo${n}" onclick="lans(${n})"><span class="L">${'ABCD'[n]}</span>${esc(o)}</button>`).join('')}</div><div id="lfb"></div></div></div></div>`;
+ if(it.f)document.querySelectorAll('.mk').forEach((m,j)=>{m.onclick=null;if(j!=it.i)m.querySelector('span').style.opacity=.3})}
+function lans(n){const q=LG.q,ok=q.o[n]==q.a;q.o.forEach((o,k)=>{const b=$('#lo'+k);if(o==q.a)b.classList.add('ok');else if(k==n)b.classList.add('bad');b.style.pointerEvents='none'});
+ if(ok){LG.right++;addXP(3);setTimeout(lstep,550)}else{LG.queue.push(LG.cur);if(navigator.vibrate)navigator.vibrate(80);
+  $('#lfb').innerHTML=`<div class="card" style="margin-top:10px"><b>دي <span class="en" style="color:var(--ok)">${esc(q.a)}</span></b><p class="sub" style="margin-top:4px">${esc(lteach(LG.cur).ar||'')}</p><p class="sub" style="font-size:12.5px">هترجعلك تاني بعد شوية.</p><button class="btn pri sm" style="margin-top:8px" onclick="lstep()">تمام</button></div>`}}
 /* floating back + phone back gesture */
 let IGN=0;
 function backBtn(){return [...document.querySelectorAll('#app .view > .row:first-child .btn.sm, #app .view > .qtop .btn.sm')].find(b=>b.textContent.trim().startsWith('→'))}
