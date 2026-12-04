@@ -296,8 +296,40 @@ function q2extra(p){const out=[];const mk=(q,a,o,why)=>({q,a,o:shuf([a,...o]),wh
  if(/Dicot leaf/.test(T))out.push(mk('The mesophyll is:','Differentiated into palisade and spongy',['Not differentiated','Absent','Only spongy']));
  if(/Monocot leaf/.test(T))out.push(mk('The mesophyll is:','Not differentiated',['Differentiated into palisade and spongy','Absent','Only palisade']));
  if(/Dicot root/.test(T))out.push(mk('Number of xylem/phloem strands:','2-8',['Numerous','Only 1','None']),mk('The pith is:','Very narrow or absent',['Always present','Large','Collenchymatous']));
+ if(/Monocot root/.test(T))out.push(mk('Number of xylem/phloem strands:','Numerous',['2-8','Only 1','None']),mk('The pith is:','Always present',['Very narrow or absent','Collenchymatous','Sclerenchymatous']),mk('Casparian strips in the monocot root are on:','Radial and inner tangential walls',['Radial walls only','Outer walls','No walls']));
+ if(/Dicot root/.test(T))out.push(mk('Casparian strips in the dicot root are on:','Radial walls only',['Radial and inner tangential walls','Outer walls','No walls']));
+ if(/root/.test(T))out.push(mk('The xylem of the root is:','Exarch',['Endarch','Central pith','Absent']),mk('Root hairs arise from:','Piliferous layer',['Endodermis','Pericycle','Pith']),mk('The piliferous layer has no:','Cuticle or stomata',['Cells','Root hairs','Walls']),mk('Xylem and phloem in the root are arranged:','On alternating radii',['In a single ring','Scattered','Collateral']));
+ if(/Dicot stem/.test(T))out.push(mk('Presence of cambium makes the dicot stem bundle:','Open',['Closed','Radial','Absent']),mk('In the dicot stem the 1ry xylem is directed toward:','The pith',['The epidermis','The cortex','The endodermis']),mk('Medullary rays are:','Parenchymatous strands between the bundles',['Fibers above the phloem','Cambium cells','Root hairs']),mk('Cortex, M.R., pith and endodermis in the dicot stem are:','Well marked',['Indistinguishable','Absent','Lignified']));
+ if(/Monocot stem/.test(T))out.push(mk('Cortex, pith and endodermis in the monocot stem are:','Indistinguishable',['Well marked','Collenchymatous','Absent completely']),mk('Monocot stem bundles don\'t contain:','Cambium',['Xylem','Phloem','Sclerenchyma']));
+ if(/leaf/.test(T))out.push(mk('In the leaf the xylem lies:','Above the phloem (toward the upper epidermis)',['Below the phloem','Around the phloem','In the cortex']),mk('Stomata are present in:','Upper and lower epidermis or one of them',['Mesophyll only','Bundle sheath','Midrib only']));
+ if(/Dicot leaf/.test(T))out.push(mk('Supporting tissue in the dicot leaf:','Collenchyma below upper and lower epidermis',['Fibers above and below bundles','Bulliform cells','Pith']));
+ if(/Monocot leaf/.test(T))out.push(mk('Supporting tissue in the monocot leaf:','Fibers above and below the bundles',['Collenchyma below upper and lower epidermis','Bulliform cells','Pith']),mk('Large cells in the upper epidermis of monocot leaf:','Bulliform cells',['Palisade cells','Guard cells','Companion cells']));
+ const n=p.n;
+ if(/trichome/i.test(n)){const g=!/non-glandular|Stellate|Candelabra|T-shaped/.test(n);
+  out.push(g?mk('Function of glandular trichomes:','Secretion',['Protection','Water conduction','Gas exchange']):mk('Function of non-glandular (covering) trichomes:','Protection',['Secretion','Water conduction','Photosynthesis']));
+  out.push(g?mk('Glandular trichomes are formed of:','Stalk and head',['Stalk only','Branches from one point','One pointed cell']):mk('Non-glandular trichomes are also called:','Covering trichomes',['Glandular trichomes','Guard cells','Sclereids']));
+  const SH={'Capitate trichome':['Unicellular','Unicellular'],'Bicapitate trichome':['Unicellular','Two cells'],'Labiaceous trichome (side view)':['Unicellular','Multicellular'],'Labiaceous trichome (top view)':['Unicellular','Multicellular'],'Clavate trichome':['Multicellular','Unicellular'],'Multicellular stalk, unicellular head glandular trichome':['Multicellular','Unicellular']}[n];
+  if(SH){out.push(mk('The stalk of this trichome is:',SH[0],[SH[0]=='Unicellular'?'Multicellular':'Unicellular','Branched','Absent']));out.push(mk('The head of this trichome is:',SH[1],['Unicellular','Multicellular','Two cells','Absent'].filter(x=>x!=SH[1]).slice(0,3)))}
+  if(!g){const br=/Stellate|Candelabra/.test(n);out.push(mk('This non-glandular trichome is:',br?'Branched':'Unbranched',[br?'Unbranched':'Branched','Glandular','Secretory']));
+   const cells=/Uniseriate|uniseriate/.test(n)?'Multicellular uniseriate (one row)':/biseriate/i.test(n)?'Multicellular biseriate (two rows)':/Unicellular/.test(n)?'Unicellular (one cell)':null;if(cells)out.push(mk('Number of cells in this trichome:',cells,['Unicellular (one cell)','Multicellular uniseriate (one row)','Multicellular biseriate (two rows)','Branched from one point'].filter(x=>x!=cells).slice(0,3)))}}
+ if(/stomata/.test(n)){const O={'Anomocytic stomata':['Ranunculaceous','More than two, no special arrangement'],'Anisocytic stomata':['Cruciferous','More than two, one distinctly smaller'],'Diacytic stomata':['Caryophyllaceous','Two, perpendicular to the ostiole'],'Paracytic stomata':['Rubiaceous','2 or 3, two parallel to the ostiole']}[n];
+  if(O){out.push(mk('Other name of this type:',O[0],['Ranunculaceous','Cruciferous','Caryophyllaceous','Rubiaceous'].filter(x=>x!=O[0]).slice(0,3)));out.push(mk('Subsidiary cells in this type are:',O[1],['More than two, no special arrangement','More than two, one distinctly smaller','Two, perpendicular to the ostiole','2 or 3, two parallel to the ostiole'].filter(x=>x!=O[1]).slice(0,3)));out.push(mk('Guard cells of dicot stomata are:','Kidney shaped',['Dumbbell shaped','Star shaped','Absent']))}
+  out.push(mk('Function of stomata:','Gas exchange and transpiration',['Secretion','Water absorption','Support']))}
+ if(/Cystolith|oxalate/.test(n)){const sh={'CaCO₃ Cystolith':'Mass hanging inside a cell below the epidermis','Ca oxalate prisms':'Prisms','Ca oxalate raphides':'Bundle of needles','Ca oxalate clusters':'Star-shaped clusters'}[n];
+  if(sh)out.push(mk('Shape of this crystal:',sh,Object.values({a:'Mass hanging inside a cell below the epidermis',b:'Prisms',c:'Bundle of needles',d:'Star-shaped clusters'}).filter(x=>x!=sh).slice(0,3)));
+  out.push(mk('Which calcium crystal is made of calcium carbonate?','Cystolith',['Prisms','Raphides','Clusters']))}
  return out}
 let QSEEN=new Set();
+function buildSet(sc,n){const P=pool(sc),f=shuf(P.filter(x=>x.kind=='fig')),p=shuf(P.filter(x=>x.kind!='fig'));
+ const half=Math.round(n*.55);let out=[],fi=0,pi=0;
+ // round 1: every picture once, figures ~55%
+ while(out.length<n&&(fi<f.length||pi<p.length)){const wantF=(out.filter(x=>x.kind=='fig').length<half&&fi<f.length)||pi>=p.length;if(wantF&&fi<f.length)out.push(f[fi++]);else if(pi<p.length)out.push(p[pi++]);else break}
+ // round 2: more parts of the same labeled figures (different part each time)
+ const used={};out.forEach(x=>{if(x.kind=='fig')used[x.id]=(used[x.id]||0)+1});let k=0;
+ while(out.length<n&&f.length){const x=f[k%f.length];if((used[x.id]||0)<x.labs.length){out.push(x);used[x.id]=(used[x.id]||0)+1}k++;if(k>f.length*60)break}
+ out=shuf(out);for(let i=1;i<out.length;i++)if(out[i].id==out[i-1].id){const j=out.findIndex((y,m)=>m>i&&y.id!=out[i].id&&(!out[m-1]||out[m-1].id!=out[i-1].id));if(j>0)[out[i],out[j]]=[out[j],out[i]]}
+ return out}
+function secMax(sc){const P=pool(sc);return P.filter(x=>x.kind!='fig').length+P.filter(x=>x.kind=='fig').reduce((a,x)=>a+x.labs.length,0)}
 const FNA=[...new Set(Object.values(FN).map(v=>v[1]))];
 function fnq(f,i,named){const l=f.labs[i],n=l.n.toLowerCase(),e=FN[n];if(!e)return null;let [q,a]=e;
  const stem=n.replace(/\(.*?\)/g,'').trim(),st=stem.replace(/s$/,'');
@@ -305,8 +337,8 @@ function fnq(f,i,named){const l=f.labs[i],n=l.n.toLowerCase(),e=FN[n];if(!e)retu
   const fw=stem.split(' ')[0];const re=new RegExp('\\b('+[stem+'s',stem,st].concat(fw.length>4&&fw!=stem?[fw+'s',fw]:[]).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','i');
   q=re.test(q)?q.replace(re,'part '+(i+1)).replace(/part (\d+) vessels/,'part $1').replace(/^the part/i,'Part').replace(/^part/,'Part'):'Part '+(i+1)+': '+q.charAt(0).toLowerCase()+q.slice(1)}
  return {q,a,o:shuf([a,...shuf(FNA.filter(x=>x!=a)).slice(0,3)]),why:l.ar||'',key:q+'|'+a}}
-function pickQ2(c,tn){if(tn){const t=tn.toLowerCase().replace(/\(.*?\)/g,'').trim().split(' ').filter(w=>w.length>3).map(w=>w.slice(0,6));c=c.filter(q=>q&&!match(tn,q.a)&&!t.some(w=>q.q.toLowerCase().includes(w)||q.a.toLowerCase().includes(w)));if(!c.length)c=[vbq('Radial')].slice(0,0)}for(const q of c){if(!q)continue;const k=q.key||q.q+'|'+q.a;if(!QSEEN.has(k)){QSEEN.add(k);return q}}const q=c.find(Boolean);return q}
-function station(x,forceI){if(x.kind=='fig'&&forceI==null&&x.ts&&Math.random()<.35&&!QSEEN.has('ts|'+x.id)){QSEEN.add('ts|'+x.id);const o=fill(x.ts,TSL,3);return {id:x.id,x,tg:-1,qs:[{q:'This is:',a:x.ts,o:shuf([x.ts,...o]),why:x.d},vbq(x.vb)]}}
+function pickQ2(c,tn){if(tn){const t=tn.toLowerCase().replace(/\(.*?\)/g,'').trim().split(' ').filter(w=>w.length>3).map(w=>w.slice(0,6));c=c.filter(q=>q&&!match(tn,q.a)&&!t.some(w=>q.q.toLowerCase().includes(w)||q.a.toLowerCase().includes(w)));if(!c.length)c=[vbq('Radial')].slice(0,0)}for(const q of c){if(!q)continue;const k=q.key||q.q+'|'+q.a;if(!QSEEN.has(k)){QSEEN.add(k);return q}}const cc=c.filter(Boolean);return cc[Math.random()*cc.length|0]}
+function station(x,forceI){if(x.kind=='fig'&&forceI==null&&x.ts&&Math.random()<.35&&!QSEEN.has('ts|'+x.id)){QSEEN.add('ts|'+x.id);const o=fill(x.ts,TSL,3);const q2=pickQ2(shuf([vbq(x.vb),...q2extra({n:x.ts,sec:x.sec,q2:{a:''}})]));return {id:x.id,x,tg:-1,qs:[{q:'This is:',a:x.ts,o:shuf([x.ts,...o]),why:x.d},q2]}}
  if(x.kind=='fig'){let i=forceI!=null?forceI:-1;if(i<0){const fr=shuf(x.labs.map((_,k)=>k)).filter(k=>!QSEEN.has('l|'+x.id+'|'+k));i=fr.length?fr[0]:Math.random()*x.labs.length|0}QSEEN.add('l|'+x.id+'|'+i);
   const others=shuf(x.labs.map((_,k)=>k).filter(k=>k!=i)).map(k=>fnq(x,k,true));
   const c=shuf([fnq(x,i,false),q2of(x),x.vb?vbq(x.vb):null].filter(Boolean)).concat(others);
@@ -323,12 +355,13 @@ function exam(){
  app.innerHTML=`<div class="view"><span class="eyebrow">Mock exam</span><h1>محاكاة الامتحان</h1><p class="sub">كل محطة فيها صورة واحدة وسؤالين. لو الصورة فيها labels، الجزء المطلوب هيبقى منوّر بالدهبي.</p>
  <div class="card" style="margin-top:16px;display:grid;gap:18px">
  <div><b style="font:700 14px var(--fd)">طريقة الإجابة</b><div style="margin-top:6px">${modeSeg('exam()')}</div><p class="sub" style="font-size:13px;margin-top:6px">${MODE()=='type'?'هتكتب الإجابة بالإنجليزي زي اللجنة. الموقع بيقبل الغلطة الإملائية الصغيرة، ولو كاتبها صح بصيغة تانية دوس "كنت كاتبها صح".':'هتختار من 4 إجابات. ده أسرع عشان تفهم، وبعدين عيد بالكتابة.'}</p></div>
- <div><b style="font:700 14px var(--fd)">عدد المحطات</b><div class="seg" style="margin-top:6px;display:flex">${[6,12,20].map(n=>`<button class="${cfg.n==n?'on':''}" onclick="cfg.n=${n};exam()"><span class="en">${n}</span></button>`).join('')}</div></div>
+ <div><b style="font:700 14px var(--fd)">عدد المحطات</b><div class="seg" style="margin-top:6px;display:flex">${[6,12,20].map(n=>`<button class="${cfg.n==n?'on':''}" ${n>secMax(cfg.sc)?'disabled style="opacity:.35"':''} onclick="cfg.n=${n};exam()"><span class="en">${n}</span></button>`).join('')}</div></div>
  <div><b style="font:700 14px var(--fd)">الوقت لكل محطة</b><div class="seg" style="margin-top:6px;display:flex">${[[0,'من غير وقت'],[60,'60 ثانية'],[120,'120 ثانية']].map(([v,t])=>`<button class="${cfg.t==v?'on':''}" onclick="cfg.t=${v};exam()">${t}</button>`).join('')}</div></div>
- <div><b style="font:700 14px var(--fd)">المنهج</b><div class="seg" style="margin-top:6px;display:flex">${[['all','كل السكاشن'],['a','سكاشن 1–4'],['b','سكاشن 5–8'],['m','وصف الأوراق'],['x','التشريح (6–8)']].map(([v,t])=>`<button class="${cfg.sc==v?'on':''}" onclick="cfg.sc='${v}';exam()">${t}</button>`).join('')}</div></div>
- <button class="btn pri" onclick="startExam()">ابدأ ${cfg.n} محطة</button></div></div>`}
+ <div><b style="font:700 14px var(--fd)">المنهج</b><div class="seg" style="margin-top:6px;display:flex">${[['all','كل السكاشن'],['a','سكاشن 1–4'],['b','سكاشن 5–8'],['x','التشريح (6–8)']].map(([v,t])=>`<button class="${cfg.sc==v?'on':''}" onclick="cfg.sc='${v}';exam()">${t}</button>`).join('')}</div>
+ <div style="margin-top:10px"><b style="font:600 13px var(--fd);color:var(--mut)">أو سكشن واحد بس:</b><div class="seg" style="margin-top:6px;display:flex">${[1,2,3,4,5,6,7,8].map(s=>`<button class="${cfg.sc==s?'on':''}" onclick="cfg.sc=${s};cfg.n=Math.min(cfg.n,secMax(${s}));exam()">${SECN[s].replace(' · ','<br><small style="font-weight:500;color:var(--mut)">')}</small></button>`).join('')}</div></div></div>
+ <button class="btn pri" onclick="startExam()">ابدأ ${Math.min(cfg.n,secMax(cfg.sc))} محطة</button>${secMax(cfg.sc)<cfg.n?`<p class="sub" style="font-size:12.5px">السكشن ده فيه ${secMax(cfg.sc)} سؤال بس من غير تكرار، فهيمتحنك عليهم كلهم.</p>`:''}</div></div>`}
 function startExam(items,op){op=op||{};if(!items)QSEEN=new Set();
- let L;if(items)L=items;else{const f=shuf(pool(cfg.sc).filter(x=>x.kind=='fig')),p=shuf(pool(cfg.sc).filter(x=>x.kind!='fig'));const nf=Math.min(f.length,Math.round(cfg.n*.55));L=shuf(f.slice(0,nf).concat(p.slice(0,cfg.n-nf)));if(L.length<cfg.n){const all=f.concat(p);while(L.length<cfg.n&&all.length)L.push(all[L.length%all.length])}}
+ let L;if(items)L=items;else{QSEEN=new Set();L=buildSet(cfg.sc,cfg.n)}
  if(!L.length){toast('مفيش أسئلة هنا لسه');return}
  const md=op.mode||MODE();
  E={st:L.map(x=>x.st||station(x)),i:0,ans:[],sc:0,t:op.t!=null?(md=='type'&&op.speed?16:op.t):cfg.t,speed:op.speed,mode:md};E.st.forEach(s=>E.ans.push(s.qs.map(()=>null)));cur='exam';nav();showSt()}
@@ -492,7 +525,7 @@ function lesson(s){
  ${D.length?`<h2 class="sec">الرسومات المطلوبة (<span class="en">${D.length}</span>)</h2><div class="grid">${D.map(fcard).join('')}</div>`:''}
  <div class="card" style="margin-top:22px;text-align:center"><h3>خلصت الدرس؟</h3><p class="sub">اعمل اختبار قصير على السكشن ده بس، وبعدين علّم عليه إنك خلصته.</p>
  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" onclick="secExam(${s})">اختبر السكشن ده</button><button class="btn" onclick="cards(${s})">كروت السكشن</button><button class="btn" onclick="S.les[${s}]?delete S.les[${s}]:S.les[${s}]=1;save();lesson(${s})">${S.les[s]?'✓ خلصته':'علّم إني خلصته'}</button></div></div></div>`}
-function secExam(s){QSEEN=new Set();const L=shuf(FIGS.filter(f=>f.sec==s).concat(PICS.filter(p=>p.sec==s&&p.kind=='photo')));const out=[];let i=0;while(out.length<Math.min(8,Math.max(L.length,8))&&L.length){out.push(L[i%L.length]);i++;if(i>=16)break}startExam(out.slice(0,8))}
+function secExam(s){cfg.sc=s;cfg.n=Math.min(12,secMax(s));startExam()}
 /* guided figure */
 let G=null;
 function guide(id,s){const f=ALL[id];S.seen[id]=1;S.last=id;save();const ord=f.labs.map((l,i)=>i).sort((a,b)=>(f.labs[a].b[1]-f.labs[b].b[1])||(f.labs[a].b[0]-f.labs[b].b[0]));G={f,ord,k:0,show:false,s};gdraw()}
