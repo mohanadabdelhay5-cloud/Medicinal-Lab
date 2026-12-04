@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>رحلة جوه النبات · Medicinal Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--c2:#f3eee4;--c3:#e9e2d4;--ln:#1a2a2218;--ink:#13201a;--mut:#5c6d64;--ac:#1f8f57;--acs:#1f8f5716;--gold:#a77a17;--golds:#a77a171c;--bad:#d63e4a;--bads:#d63e4a14;--fd:"Alexandria","IBM Plex Sans Arabic",sans-serif;--fb:"IBM Plex Sans Arabic",sans-serif;--fe:"Inter Tight",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}body{font:400 16px/1.75 var(--fb);background:var(--bg);color:var(--ink);min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.en{font-family:var(--fe);direction:ltr;unicode-bidi:isolate}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+.v{animation:in .35s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font:800 28px/1.35 var(--fd)}h2{font:700 21px/1.4 var(--fd)}
+.sub{color:var(--mut);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:0 14px 30px -24px #1a2a2260}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font:700 15px var(--fd);background:var(--c2);border:1px solid var(--ln)}
+.btn.pri{background:linear-gradient(135deg,#25a565,#167044);color:#fff;border:0;box-shadow:0 10px 20px -12px #1f8f57}.btn.w{width:100%}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.bar{flex:1;height:9px;border-radius:9px;background:var(--c3);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#167044,#25a565);border-radius:9px;transition:width .5s}
+.verse{text-align:center;margin-bottom:12px}.verse small{display:block;font:600 13px var(--fd);color:var(--ac)}.verse b{font:700 26px "Amiri";color:var(--gold)}
+.world{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;border:1px solid var(--ln);background:var(--card);width:100%;text-align:start;margin-top:10px}
+.world .n{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font:800 22px var(--fe);color:#fff;flex:none}
+.world b{font:700 17px var(--fd);display:block}.world span{font-size:13px;color:var(--mut)}.stars{font-size:18px;color:var(--gold);letter-spacing:2px}
+.fig{position:relative;background:#fff;border-radius:16px;padding:6px;border:1px solid var(--ln);line-height:0}
+.fig .w{position:relative;width:fit-content;max-width:100%;margin:auto}.fig img{display:block;max-width:100%;max-height:40vh;border-radius:10px}
+.mk{position:absolute;border-radius:5px;background:#f3f5f4;border:1.5px solid #c9d3ce}
+.mk.on{background:#ffe7a0;border:2.5px solid #d39700;box-shadow:0 0 0 5px #e9cf8caa;animation:p 1.3s infinite}.mk.show{background:transparent;border-color:#2fbf75}
+@keyframes p{50%{box-shadow:0 0 0 11px #e9cf8c33}}
+.place{font:800 13px var(--fd);color:var(--gold);letter-spacing:.3px}
+.story{font-size:17px;line-height:1.9;margin-top:6px}
+.term{margin-top:12px;padding:12px;border-radius:14px;background:var(--acs);border:1px dashed #1f8f5766;text-align:left;direction:ltr}
+.term b{font:800 22px var(--fe);color:#167044;display:block}.term p{font:500 14px/1.5 var(--fe);color:var(--ink);margin-top:4px}
+.guess{margin-top:12px;display:grid;gap:8px}
+.opt{text-align:left;direction:ltr;padding:13px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--c2);font:600 15px/1.4 var(--fe);transition:.15s}
+.opt.ok{background:#e3f6ec;border-color:#1f8f57}.opt.bad{background:var(--bads);border-color:var(--bad)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tile{padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font:600 14.5px var(--fe)}
+.tile.done{opacity:.25;pointer-events:none}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.path{display:grid;gap:6px;margin-top:10px}.path div{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--ln);min-height:44px}
+.path i{font:800 13px var(--fe);font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--c3);flex:none}.path .f i{background:#1f8f57;color:#fff}.path .f{border-color:#1f8f5755}
+.path em{font-style:normal;font:600 14px var(--fe);direction:ltr}.path small{color:var(--mut);font-size:12.5px;margin-inline-start:auto}
+.res{text-align:center;padding:26px}.big{font:800 64px var(--fe);color:var(--gold)}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font:700 12px var(--fd);background:var(--golds);color:var(--gold)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style></head><body><main id="app"></main><canvas id="cf"></canvas>
+<script>const WORLDS=[{id:'tis',n:'1',t:'سوق الأنسجة',en:'Plant tissues',fig:null,intro:'أي نسيج بتعرفه من حاجتين: الجدار تخين ولا رفيع، ولونه مع الصبغة. لف على محلات السوق.',
+ st:[
+ {img:'parench',place:'محل البالونات',en:'Parenchyma',story:'خلايا كبيرة منفوخة زي البالونات، جدرانها رفيعة، وبينها فراغات (intercellular spaces). شغلتها التخزين.',fact:'Large cells, thin walls, intercellular spaces (storage).'},
+ {img:'collen',place:'محل الكوَر المضلّعة',en:'Collenchyma',story:'خلايا طويلة جدرانها متغلّظة في الأركان. وده Collen = Cellulose: التغليظ cellulose و hemicellulose. شغلته الدعامة.',fact:'Elongated cells; walls thickened with cellulose and hemicellulose (support).'},
+ {img:'scleren',place:'محل الحجارة الحمرا',en:'Sclerenchyma (fibers & sclereids)',story:'ناشف زي الحجر لأنه lignified، فبيقلب أحمر مع phloroglucinol/HCl. نوعين: fibers طويلة مدببة، و sclereids جدارها تخين جدًا.',fact:'Lignified; red with phloroglucinol/HCl. Types: fibers and sclereids.'},
+ {fig:'chloren',i:1,place:'الصوبة الخضرا',en:'Chlorenchyma (palisade cells)',story:'parenchyma فيه chloroplasts خضرا. أشهر مكان ليه الـ palisade في الورقة، وشغلته الـ photosynthesis.',fact:'Parenchyma having chloroplasts (photosynthesis).'}],
+ who:[['Gives red colour with phloroglucinol/HCl','Sclerenchyma (fibers & sclereids)'],['Walls thickened with cellulose and hemicellulose','Collenchyma'],['Large cells with intercellular spaces','Parenchyma'],['Photosynthesis','Chlorenchyma (palisade cells)']],
+ twin:[['Two types of sclerenchyma','Fibers and sclereids','Prisms and raphides'],['Two types of drawing','Diagram and sector','Stomata and trichomes']]},
+{id:'cry',n:'2',t:'متحف البلورات والشبابيك',en:'Crystals & Stomata',fig:null,intro:'أوضة البلورات: واحدة بس من Calcium carbonate، والباقي كله Calcium oxalate. وأوضة الشبابيك (stomata): نوعها بيتحدد من الخلايا اللي حوالين الشباك.',
+ st:[
+ {img:'cystolith',place:'عنقود العنب المتعلّق',en:'CaCO₃ Cystolith',story:'كتلة زي عنقود العنب متعلّقة جوه خلية تحت البشرة. هي الوحيدة اللي من Calcium carbonate، وده Cystolith = Carbonate.',fact:'Calcium carbonate mass hanging inside a cell below the epidermis.'},
+ {img:'prisms',place:'المكعبات',en:'Ca oxalate prisms',story:'مكعبات ومستطيلات صغيرة.',fact:'Calcium oxalate.'},
+ {img:'raphides',place:'حزمة الإبر',en:'Ca oxalate raphides',story:'إبر رفيعة متوازية جنب بعض.',fact:'Calcium oxalate (needles).'},
+ {img:'clusters',place:'النجمة الشوك',en:'Ca oxalate clusters',story:'نجمة مدببة من كل ناحية.',fact:'Calcium oxalate (star-shaped).'},
+ {img:'monostom',place:'شباك الدمبل',en:'Monocot stomata',story:'الحارسين (guard cells) شكلهم دمبل، أطرافهم منفوخة والنص ضيق. وده Monocot = Monkey بيشيل دمبل.',fact:'Two dumbbell shaped guard cells.'},
+ {img:'anomocytic',place:'الزحمة',en:'Anomocytic stomata',story:'خلايا كتير حوالين الشباك من غير أي نظام. اسمه التاني Ranunculaceous.',fact:'Ranunculaceous: no special arrangement.'},
+ {img:'anisocytic',place:'الأخ الصغير',en:'Anisocytic stomata',story:'3 خلايا حوالين الشباك، وواحدة منهم أصغر بوضوح. اسمه التاني Cruciferous.',fact:'Cruciferous: three cells, one distinctly smaller.'},
+ {img:'diacytic',place:'الصليب',en:'Diacytic stomata',story:'خليتين نايمين بالعرض على الفتحة (perpendicular). اسمه التاني Caryophyllaceous.',fact:'Caryophyllaceous: two cells perpendicular to the ostiole.'},
+ {img:'paracytic',place:'القضبان',en:'Paracytic stomata',story:'خليتين موازيين للفتحة زي قضبان القطر (parallel). اسمه التاني Rubiaceous.',fact:'Rubiaceous: two cells parallel to the ostiole.'}],
+ who:[['The only calcium carbonate crystal','CaCO₃ Cystolith'],['Bundle of needles','Ca oxalate raphides'],['Dumbbell guard cells','Monocot stomata'],['One subsidiary cell distinctly smaller','Anisocytic stomata'],['Two cells parallel to the ostiole','Paracytic stomata'],['Two cells perpendicular to the ostiole','Diacytic stomata']],
+ twin:[['Other name of anomocytic','Ranunculaceous','Cruciferous'],['Other name of anisocytic','Cruciferous','Rubiaceous'],['Guard cells of dicot stomata','Kidney shaped','Dumbbell shaped']]},
+
+{id:'root',n:'8',t:'قلعة الجذر',en:'Root',fig:'mrootpith',intro:'الجذر قلعة. انت داخل من بره لحد قلبها، وكل طبقة أوضة ليها حارس وشغلانة.',
+ st:[
+ {i:0,place:'السور الخارجي',en:'Piliferous layer',story:'سور رفيع مفيهوش أي دهان شمعي ولا شبابيك. وطالع منه إيدين كتير بتشرب الماية من الأرض.',fact:'One layer of thin-walled cells; no cuticle, no stomata; bears many root hairs (absorption).'},
+ {i:1,place:'المخزن الكبير',en:'Cortex',story:'أوسع أوضة في القلعة، مليانة صناديق تخزين من الـ parenchyma.',fact:'Several layers of parenchyma cells (storage).'},
+ {i:2,place:'نقطة التفتيش',en:'Endodermis',story:'آخر أوضة في القشرة. على جدرانها حزام عازل (casparian strip) من الـ suberin، فالماية مينفعش تتسرّب من بين الحيطان. لازم تدخل من جوه الخلية، زي اللي بيعدّي بالبطاقة.',fact:'Innermost layer of the cortex; casparian strips of suberin and lignin. Water can\'t pass through suberin.'},
+ {i:3,place:'المصنع',en:'Pericycle',story:'طبقة رفيعة حوالين القلب، ومنها بيطلع أي جذر جانبي جديد.',fact:'One layer of thin-walled parenchyma surrounding the vascular cylinder.'},
+ {i:5,place:'النجمة',en:'Xylem',story:'في القلب نجمة. أذرعها بتطلع لبره (exarch): الـ protoxylem الضيق ناحية الـ pericycle، والـ metaxylem الواسع جوه.',fact:'Radial bundles; xylem exarch. Function: water conduction.'},
+ {i:4,place:'بين أذرع النجمة',en:'Phloem',story:'قاعد بين كل ذراعين من النجمة، مش جنب الـ xylem (alternating radii).',fact:'Xylem and phloem on alternating radii. Function: food conduction.'},
+ {i:6,place:'الصالة اللي في النص',en:'Pith',story:'في الـ Monocot الصالة دي كبيرة وموجودة دايمًا. في الـ Dicot ضيقة جدًا أو مش موجودة خالص.',fact:'Pith: always present (monocot) / very narrow or absent (dicot).'}],
+ who:[['Absorption of water and minerals','Piliferous layer'],['Casparian strips are found in','Endodermis'],['Lateral roots arise from','Pericycle'],['Water conduction (star shape)','Xylem'],['Storage parenchyma layers','Cortex']],
+ twin:[['Casparian strips in monocot root are on','Radial and inner tangential walls','Radial walls only'],['Xylem/phloem strands in dicot root','2-8','Numerous'],['Pith in monocot root','Always present','Very narrow or absent']]},
+{id:'stem',n:'7',t:'مدينة الساق',en:'Stem',fig:'dstemsect',intro:'ساق الـ Dicot مدينة منظمة: الحزم واقفة في صف حلقة حوالين ميدان في النص. امشي من البوابة لحد الميدان.',
+ st:[
+ {i:2,place:'البوابة',en:'Epidermis',story:'صف واحد من الخلايا متغطي بطبقة شمع (cuticle)، وعليه شعر و stomata.',fact:'Single row of tangentially elongated cells covered with cuticle, bearing stomata and hairs.'},
+ {i:3,place:'السور المرن',en:'Collenchyma (hypodermis)',story:'تحت البوابة على طول. سور مرن بيسند المدينة. في الـ Dicot مرن (collenchyma)، وفي الـ Monocot ناشف (sclerenchyma).',fact:'Hypodermis almost collenchymatous in dicot (support).'},
+ {i:4,place:'الحديقة الخضرا',en:'Chlorenchyma',story:'parenchyma فيه chloroplasts خضرا، فبيعمل photosynthesis.',fact:'Parenchyma having chloroplasts (photosynthesis).'},
+ {i:5,place:'المخازن',en:'Parenchyma',story:'أرض القشرة كلها مخازن.',fact:'Ground parenchyma of the cortex (storage).'},
+ {i:6,place:'آخر شارع في القشرة',en:'Endodermis',story:'آخر طبقة في القشرة، وجدرانها suberized. وساعات بتبقى مليانة نشا، فاسمها starch sheath.',fact:'Innermost layer of the cortex; may contain starch (starch sheath).'},
+ {i:7,place:'الجهة الخارجية من الحزمة',en:'Phloem',story:'في كل حزمة: الـ phloem بره، ناحية القشرة.',fact:'Phloem: food conduction.'},
+ {i:8,place:'الكوبري',en:'Cambium',story:'كوبري بين الـ phloem والـ xylem. وجوده هو اللي بيخلي الحزمة open.',fact:'Cambium between phloem and xylem → collateral open bundle.'},
+ {i:9,place:'الجهة الداخلية من الحزمة',en:'Xylem',story:'جوه الحزمة ناحية الميدان. والـ 1ry xylem متجه ناحية الـ pith.',fact:'1ry xylem directed toward the pith. Function: water conduction.'},
+ {i:10,place:'الميدان',en:'Pith',story:'الميدان اللي في نص المدينة، والحزم كلها واقفة حواليه في حلقة.',fact:'Central ground tissue; V.B. in a single ring around the pith.'}],
+ who:[['Makes the vascular bundle open','Cambium'],['Photosynthesis in the cortex','Chlorenchyma'],['Hypodermis of the dicot stem','Collenchyma (hypodermis)'],['Starch sheath','Endodermis'],['Bundles arranged in a ring around it','Pith']],
+ twin:[['Vascular bundles in monocot stem','Closed, scattered','Open, in a ring'],['Hypodermis of monocot stem','Sclerenchymatous','Collenchymatous'],['Cortex, pith, endodermis in monocot stem','Indistinguishable','Well marked']]},
+{id:'leaf',n:'6',t:'مصنع الورقة',en:'Leaf',fig:'dicotleaf',intro:'الورقة مصنع أكل من دورين. انزل من السقف لحد الأرض.',
+ st:[
+ {i:0,place:'السقف',en:'Cuticle',story:'طبقة شمع فوق خالص، بتمنع الماية تتبخر.',fact:'Waxy layer; reduces water loss.'},
+ {i:1,place:'الحيطة اللي فوق',en:'Upper epidermis',story:'صف خلايا واحد، ومفيش بينهم أي مسافات.',fact:'One cell thick, covered with cuticle, no intercellular spaces.'},
+ {i:2,place:'خط الإنتاج',en:'Palisade parenchyma',story:'عمّال طوال واقفين جنب بعض عمودي زي السور، وإيديهم مليانة chloroplasts. هما أكتر ناس بيعملوا photosynthesis.',fact:'Elongated cells perpendicular to the epidermis, abundant chloroplasts → photosynthesis.'},
+ {i:3,place:'ماسورة الماية (فوق)',en:'Xylem',story:'في الحزمة: الـ xylem دايمًا فوق، ناحية السقف.',fact:'Xylem above the phloem (toward the upper epidermis).'},
+ {i:5,place:'ماسورة الأكل (تحت)',en:'Phloem',story:'تحت الـ xylem على طول.',fact:'Phloem below the xylem: food conduction.'},
+ {i:4,place:'صالة التهوية',en:'Spongy parenchyma',story:'خلايا مش منتظمة وبينها فراغات هوا كبيرة، وفيها chloroplasts أقل.',fact:'Irregular cells, large intercellular spaces, fewer chloroplasts.'},
+ {i:9,place:'الأرضية',en:'Lower epidermis',story:'أرضية المصنع، وفيها أغلب الشبابيك (stomata).',fact:'Contains the stomata.'},
+ {i:7,place:'الشباك',en:'Stoma',story:'شباك بيتفتح ويتقفل بحارسين (guard cells)، عشان الغازات تدخل وتخرج.',fact:'Gas exchange and transpiration; guard cells open and close it.'}],
+ who:[['Photosynthesis (abundant chloroplasts)','Palisade parenchyma'],['Large intercellular spaces','Spongy parenchyma'],['Reduces water loss','Cuticle'],['Lies above the phloem','Xylem'],['Gas exchange','Stoma']],
+ twin:[['Mesophyll of monocot leaf','Not differentiated','Palisade and spongy'],['Vascular bundles of monocot leaf','Closed','Open'],['Supporting tissue in monocot leaf','Fibers above and below bundles','Collenchyma below epidermis']]},
+{id:'tri',n:'3',t:'عيلة الشعيرات',en:'Trichomes',fig:null,intro:'الشعيرات عيلتين. عيلة من غير راس (Non-glandular) شغلتها الحماية، وعيلة ليها راس (Glandular) شغلتها الإفراز. اتعرف على كل فرد.',
+ st:[
+ {img:'candel',place:'الشمعدان',en:'Candelabra trichome',story:'عم الشمعدان: محور واقف وفروع طالعة منه على أدوار. من عيلة "من غير راس" المتفرعة.',fact:'Non-glandular, branched (Mullein; cellulose wall).'},
+ {img:'ngun_p',place:'القرن',en:'Unicellular non-glandular trichome',story:'خلية واحدة طويلة مدببة زي القرن. ومن فصيلته الـ T-shaped.',fact:'Non-glandular, unbranched, one cell.'},
+ {img:'ngu_p',place:'القطر',en:'Multicellular uniseriate non-glandular trichome',story:'خلايا ورا بعض في صف واحد زي عربيات القطر.',fact:'Non-glandular, unbranched, cells in one row.'},
+ {img:'ngb_p',place:'القطرين',en:'Multicellular biseriate non-glandular trichome',story:'صفين خلايا جنب بعض، زي قطرين ماشيين مع بعض.',fact:'Non-glandular, unbranched, cells in two rows.'},
+ {img:'capit_p',place:'الدبوس',en:'Capitate trichome',story:'زي الدبوس: رجل خلية واحدة، وراس مدوّرة خلية واحدة. أول واحد في عيلة الراس.',fact:'Glandular: unicellular stalk + unicellular head.'},
+ {img:'bicap_p',place:'التوأم',en:'Bicapitate trichome',story:'نفس الدبوس، بس الراس متقسمة خليتين.',fact:'Glandular: unicellular stalk + head of two cells.'},
+ {img:'labs_p',place:'الشمسية',en:'Labiaceous trichome',story:'رجل قصيرة من خلية واحدة، وراس عريضة من خلايا كتير زي الشمسية. ومن فوق بتبان دايرة متقسمة زي العجلة.',fact:'Glandular: unicellular stalk + multicellular head.'},
+ {img:'msuh_p',place:'العصاية',en:'Clavate / Multicellular stalk, unicellular head',story:'رجل طويلة من خلايا كتير، وفي آخرها راس صغيرة خلية واحدة، زي عصاية.',fact:'Glandular: multicellular stalk + unicellular head.'},
+ {img:'brg_p',place:'الشجرة',en:'Branched glandular trichome',story:'متفرعة، وفي آخر كل فرع راس.',fact:'Glandular, branched, a head at the end of each branch.'}],
+ who:[['Unicellular stalk + unicellular head','Capitate trichome'],['Unicellular stalk + multicellular head','Labiaceous trichome'],['Branches in tiers on a central axis','Candelabra trichome'],['Cells in two rows','Multicellular biseriate non-glandular trichome'],['Head of two cells','Bicapitate trichome']],
+ twin:[['Function of glandular trichomes','Secretion','Protection'],['Non-glandular trichomes are also called','Covering trichomes','Secretory trichomes'],['Stellate trichome branches arise','From one point','In tiers']]},
+{id:'xy',n:'4',t:'مواسير النبات',en:'Xylem & Phloem',fig:'vthick',intro:'الـ Xylem مواسير ماية، والـ Phloem مواسير أكل. واتعرف على أنواع التغليظ بالترتيب من الأضعف للأقوى.',
+ st:[
+ {i:0,place:'الحلقات',en:'Annular',story:'حلقات منفصلة جوه الماسورة. ده أبسط تغليظ، بيسمح للوعاء يطول (protoxylem).',fact:'Protoxylem (narrow vessels).'},
+ {i:1,place:'السوستة',en:'Spiral',story:'سوستة ملفوفة جوه الماسورة، ودي برضه protoxylem.',fact:'Protoxylem (narrow vessels).'},
+ {i:2,place:'السلم',en:'Scalariform',story:'خطوط أفقية زي درجات السلم.',fact:'Ladder-like thickening.'},
+ {i:3,place:'الشبكة',en:'Reticulate',story:'شبكة. من هنا بيبدأ الـ metaxylem الواسع.',fact:'Metaxylem (wide vessels).'},
+ {i:5,place:'العيون',en:'Bordered pitted',story:'نقط، وكل نقطة جواها دايرة زي العين. ده أقوى تغليظ (metaxylem).',fact:'Metaxylem (wide vessels).'},
+ {fig:'phloem',i:1,place:'خط الأكل',en:'Sieve tubes',story:'خلايا حية بس من غير نواة، بتنقل الأكل (glucose و amino acids).',fact:'Living cells with no nucleus at maturity; food conduction.'},
+ {fig:'phloem',i:2,place:'المساعد',en:'Companion cells',story:'جنب كل sieve tube صاحبها اللي معاه النواة، وهو اللي بيمشّي شغله.',fact:'Have a nucleus; support the sieve tube activity.'},
+ {fig:'phloem',i:0,place:'المصفاة',en:'Sieve plate',story:'الجدار المخرّم بين خلايا الـ sieve tube، ومنه بيعدّي الأكل.',fact:'Perforated end wall between sieve tube cells.'}],
+ who:[['Thickening in separate rings','Annular'],['Metaxylem with pits inside circles','Bordered pitted'],['Phloem cells with a nucleus','Companion cells'],['Living cells, no nucleus','Sieve tubes'],['Ladder-like thickening','Scalariform']],
+ twin:[['Vessels ends are','Perforated','Imperforated'],['Tracheids function in','Support and water conduction','Food conduction'],['Phloem conducts','Food','Water']]},
+{id:'mor',n:'5',t:'بيت الورقة',en:'Leaf morphology',fig:'leafparts',intro:'الورقة بيت ليه سقف وعمود وسلالم. اتعرف على أجزائه، وبعدين الـ 7 صفات اللي بتوصف بيها أي ورقة.',
+ st:[
+ {i:0,place:'سطح البيت',en:'Apex',story:'آخر نقطة فوق في الورقة: القمة.',fact:'The tip of the lamina.'},
+ {i:1,place:'الصالة الكبيرة',en:'Lamina',story:'جسم الورقة المفرود، وفيه بيحصل الـ photosynthesis.',fact:'The flat expanded part (blade).'},
+ {i:8,place:'العمود الرئيسي',en:'Mid rib',story:'العرق اللي في النص بيسند الورقة كلها.',fact:'The main central vein.'},
+ {i:7,place:'الطرقات الجانبية',en:'Lateral vein',story:'فروع طالعة من الـ midrib لكل حتة في النصل.',fact:'Side vein branching from the midrib.'},
+ {i:6,place:'السور',en:'Margin',story:'حرف الورقة: ناعم أو مسنّن أو متموج.',fact:'The edge of the lamina.'},
+ {i:2,place:'الكوبري',en:'Petiole',story:'العنق اللي بيوصّل الورقة بالساق.',fact:'Connects the lamina to the stem.'},
+ {i:3,place:'الحارس الصغير',en:'Stipule',story:'زائدة صغيرة عند قاعدة الورقة.',fact:'Small outgrowth at the leaf base.'},
+ {i:4,place:'محطة القطر',en:'Node',story:'المكان اللي الورقة بتطلع منه على الساق.',fact:'Point where the leaf arises.'},
+ {i:13,place:'المسافة بين محطتين',en:'Internode',story:'جزء الساق اللي بين عقدتين.',fact:'Part of stem between two nodes.'},
+ {i:11,place:'الركن',en:'Axil',story:'الزاوية اللي بين الورقة والساق.',fact:'Angle between leaf and stem.'},
+ {i:12,place:'الطفل في الركن',en:'Axillary bud',story:'برعم قاعد في الـ axil، وبيطلع منه فرع أو زهرة.',fact:'Gives a branch or a flower.'}],
+ who:[['Connects lamina to stem','Petiole'],['Main central vein','Mid rib'],['Angle between leaf and stem','Axil'],['Gives a branch or flower','Axillary bud'],['Edge of the lamina','Margin']],
+ twin:[['The 7 characters start with','Shape of lamina, apex, margin','Phloem, xylem, cambium'],['Parallel venation is in','Monocot','Dicot'],['Coriaceous texture means','Leathery','Fleshy'],['Punctate surface (Buchu)','Dotted by oil glands','Beset with spines']]}];
+WORLDS.sort((a,b)=>+a.n-+b.n);</script><script>
+const $=s=>document.querySelector(s),app=$('#app');const BX={"mrootpith": [[68.33, 5.26, 31.83, 6.04], [70.74, 23.46, 15.08, 4.93], [70.44, 49.41, 26.62, 4.99], [68.02, 58.74, 20.89, 6.04], [69.08, 66.89, 17.12, 6.04], [67.65, 77.27, 14.4, 6.04], [65.5, 86.6, 10.5, 6]], "dstemsect": [[73.41, 9.73, 24.34, 4.0], [73.41, 14.38, 12.17, 3.28], [73.41, 19.33, 17.04, 4.06], [73.31, 24.4, 19.29, 3.7], [73.31, 29.42, 21.44, 3.7], [73.13, 33.65, 17.88, 3.7], [73.41, 43.38, 20.22, 3.28], [73.5, 52.8, 13.11, 3.28], [73.41, 57.28, 16.67, 3.28], [73.03, 65.04, 11.24, 4.06], [73.41, 77.8, 7.58, 3.28]], "dicotleaf": [[74.96, 3.83, 5.32, 4.0], [75.04, 11.91, 11.74, 4.78], [75.04, 19.48, 14.57, 4.78], [75.61, 35.22, 4.79, 4.0], [75.0, 44.61, 14.12, 4.78], [75.33, 52.17, 5.65, 3.91], [75.04, 60.0, 9.94, 4.0], [75.33, 68.17, 4.71, 3.83], [75.0, 76.78, 10.56, 4.78], [75.0, 84.61, 11.74, 4.78]], "vthick": [[3.35, 93.76, 9.68, 4.95], [21.39, 93.24, 8.54, 5.07], [36.87, 93.65, 15.69, 5.13], [56.9, 93.71, 14.84, 5.07], [70.18, 85.61, 10.28, 6.06], [85.05, 86.19, 13.49, 5.01]], "phloem": [[31.07, 2.38, 12.39, 4.0], [37.72, 20.19, 12.8, 3.83], [37.09, 31.16, 18.6, 4.0], [82.06, 28.62, 13.39, 7.67], [83.99, 39.69, 11.83, 7.61], [37.2, 50, 13.8, 7.6], [84.6, 52.2, 13, 4]], "stemvb": [[66.9, 15.28, 17.93, 5.98], [61.32, 22.44, 29.36, 8.33], [66.96, 32.59, 11.48, 5.98], [66.85, 40.71, 14.73, 5.98], [66.58, 54.91, 9.75, 7.37], [66.96, 78.21, 6.34, 5.98]], "monoleaf": [[76.36, 7.48, 5.71, 4.32], [76.44, 11.98, 11.01, 4.32], [76.44, 17.12, 12.67, 5.32], [76.4, 34.95, 8.02, 5.41], [76.44, 45.23, 10.69, 4.32], [76.36, 53.42, 5.14, 5.41], [76.44, 62.79, 6.07, 4.32], [76.4, 72.16, 12.67, 5.32], [76.4, 82.43, 5.06, 4.05]], "drootfig": [[46.87, 3.03, 8.49, 2.92], [48.57, 9.54, 6.58, 2.97], [10.82, 8.72, 4.12, 4.51], [50.28, 24.97, 7.89, 2.97], [17.61, 0.82, 7.85, 2.1], [47.07, 36.36, 12.61, 2.97], [93.81, 76.21, 4.04, 2.51]], "chloren": [[3.24, 28.66, 10.83, 3.11], [19.37, 28.66, 8.35, 2.57], [33.3, 28.66, 9.24, 2.57], [39.92, 33.63, 8.68, 3.11], [55.21, 28.66, 8.35, 3.02], [2.67, 92.01, 11.07, 3.11], [17.45, 92.01, 5.68, 2.57], [51.45, 92.01, 7.65, 3.11], [73.59, 78.88, 10.27, 3.11]], "leafparts": [[83.77, -0.41, 11.31, 4.46], [30.5, 12.51, 14.73, 3.95], [7.85, 74.67, 13.96, 3.85], [7.15, 81.64, 14.15, 4.72], [34.12, 94.05, 10.19, 3.9], [88.69, 86.36, 11.12, 4.05], [22.5, 23.6, 10.6, 3.8], [11.8, 51.5, 16, 3.8], [0.4, 60.6, 14, 4.6], [8, 92.4, 13.8, 4.3], [80, 69.8, 16.8, 4], [59.2, 79.2, 8, 4.8], [50.6, 92.2, 20, 5.4], [80.6, 78.8, 13, 3.6]]};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const COL={tis:'#0f766e',cry:'#0e7490',root:'#4d7c0f',stem:'#9f1239',leaf:'#0369a1',tri:'#7c3aed',xy:'#b45309',mor:'#15803d'};
+let S={};try{S=JSON.parse(localStorage.getItem('journey')||'{}')}catch(e){}const save=()=>{try{localStorage.setItem('journey',JSON.stringify(S))}catch(e){}};
+let G=null;
+function fig(id,on,shown){const b=BX[id]||[];return `<div class="fig"><div class="w"><img src="img/${id}.jpg" alt="">${b.map((x,k)=>`<div class="mk ${k===on?'on':''} ${shown&&shown.includes(k)?'show':''}" style="left:${x[0]}%;top:${x[1]}%;width:${x[2]}%;height:${x[3]}%"></div>`).join('')}</div></div>`}
+function stImg(w,s,shown){if(s.img)return `<div class="fig"><div class="w"><img src="img/${s.img}.jpg" alt=""></div></div>`;return fig(s.fig||w.fig,s.i,shown)}
+function home(){window.scrollTo(0,0);app.innerHTML=`<div class="v"><div class="verse"><small>صلِّ على النبي ﷺ</small><b>وَقُل رَّبِّ زِدْنِي عِلْمًا</b></div>
+ <a href="./" style="float:left;font:700 13px var(--fd);color:var(--ac);text-decoration:none">← Medicinal Lab</a><span class="pill">Memory palace</span><h1 style="margin-top:8px">رحلة جوه النبات</h1>
+ <p class="sub" style="margin-top:6px">كل سكشن هنا مكان بتمشي فيه: قلعة، ومدينة، ومصنع، وعيلة. كل جزء ليه "مكان" و"حكاية". مخك بيفتكر الأماكن والحكايات أسهل بكتير من الأسامي لوحدها، وده اللي اسمه <b>قصر الذاكرة</b>.</p>
+ <div class="bar" style="margin-top:12px"><i style="width:${Math.round(WORLDS.filter(w=>S[w.id]).length/WORLDS.length*100)}%"></i></div><p class="sub" style="font-size:13px;margin-top:4px">خلصت ${WORLDS.filter(w=>S[w.id]).length} من ${WORLDS.length} رحلات</p><div class="card" style="margin-top:12px;font-size:14.5px"><b>كل رحلة 4 مراحل:</b><br>1. <b>امشي:</b> كل محطة حكايتها، وانت تخمّن اسمها قبل ما يظهر.<br>2. <b>ارسم الطريق:</b> ترتّب المحطات من دماغك.<br>3. <b>مين بيعمل إيه:</b> وظيفة كل جزء.<br>4. <b>التوأم:</b> الفرق بين الـ Dicot والـ Monocot.</div>
+ ${WORLDS.map(w=>`<button class="world" onclick="start('${w.id}')"><div class="n" style="background:${COL[w.id]}">${w.n}</div><div style="flex:1"><b>${w.t}</b><span class="en">${w.en}</span> · <span>${w.st.length} محطات</span></div><div class="stars">${'★'.repeat(S[w.id]||0)}${'☆'.repeat(3-(S[w.id]||0))}</div></button>`).join('')}</div>`}
+function start(id){const w=WORLDS.find(x=>x.id==id);G={w,ph:0,k:0,mis:0,shown:[],guessed:false};intro()}
+function hd(p,label){return `<div class="top"><button class="btn" style="padding:8px 12px" onclick="home()">→</button><div class="bar"><i style="width:${p}%"></i></div><span class="pill">${label}</span></div>`}
+function intro(){const w=G.w;window.scrollTo(0,0);app.innerHTML=`<div class="v">${hd(0,'البداية')}<div class="card" style="border-top:6px solid ${COL[w.id]}"><span class="place">سكشن ${w.n}</span><h1>${w.t}</h1><p class="story">${w.intro}</p>${w.fig?`<div style="margin-top:12px">${fig(w.fig,-1)}</div>`:''}<button class="btn pri w" style="margin-top:14px" onclick="walk()">ابدأ المشي</button></div></div>`}
+/* phase 1: walk + guess (generation effect) */
+function walk(){const w=G.w,s=w.st[G.k];window.scrollTo(0,0);G.guessed=false;
+ const others=shuf(w.st.filter(x=>x!==s)).slice(0,2).map(x=>x.en);G.opts=shuf([s.en,...others]);
+ app.innerHTML=`<div class="v">${hd(G.k/w.st.length*25,'1 · امشي')}${stImg(w,s,G.shown)}
+ <div class="card" style="margin-top:10px"><span class="place">المحطة ${G.k+1}: ${s.place}</span><p class="story">${s.story}</p>
+ <div id="gz"><p class="sub" style="margin-top:10px;font-size:13.5px">خمّن: اسمها إيه؟ (حتى لو مش متأكد، التخمين نفسه بيثبّت)</p><div class="guess">${G.opts.map((o,n)=>`<button class="opt" onclick="guess(${n})">${o}</button>`).join('')}</div></div></div></div>`}
+function guess(n){if(G.guessed)return;G.guessed=true;const s=G.w.st[G.k],ok=G.opts[n]==s.en;
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(G.opts[k]==s.en)b.classList.add('ok');else if(k==n)b.classList.add('bad')});
+ setTimeout(()=>{if(s.i!=null&&!s.fig)G.shown.push(s.i);$('#gz').innerHTML=`<div class="term"><b>${s.en}</b><p>${s.fact}</p></div><p class="sub" style="margin-top:8px;font-size:13.5px">${ok?'خمّنت صح. ':''}قولها بصوت عالي: «${s.place} = ${s.en}».</p><button class="btn pri w" style="margin-top:10px" onclick="nextWalk()">${G.k<G.w.st.length-1?'المحطة اللي بعدها':'خلصت المشي'}</button>`;
+  const m=document.querySelector('.mk.on');if(m){m.classList.remove('on');m.classList.add('show')}},450)}
+function nextWalk(){G.k++;if(G.k<G.w.st.length)walk();else{G.k=0;G.ord=[];G.pool=shuf(G.w.st.map((s,i)=>i));path()}}
+/* phase 2: rebuild path (method of loci recall) */
+function path(){const w=G.w;window.scrollTo(0,0);
+ app.innerHTML=`<div class="v">${hd(25+G.ord.length/w.st.length*25,'2 · ارسم الطريق')}<div class="card"><h2>امشي الطريق من دماغك</h2><p class="sub">دوس على المحطات بنفس الترتيب اللي مشيته. اتخيّل نفسك ماشي من أول مكان لآخر مكان.</p>
+ <div class="path">${w.st.map((s,i)=>i<G.ord.length?`<div class="f"><i>${i+1}</i><em>${s.en}</em><small>${s.place}</small></div>`:`<div><i>${i+1}</i><small>${i==G.ord.length?'؟':''}</small></div>`).join('')}</div>
+ <div class="tiles">${G.pool.map(i=>`<button class="tile en ${G.ord.includes(i)?'done':''}" id="t${i}" onclick="ptap(${i})">${w.st[i].en}</button>`).join('')}</div></div></div>`}
+function ptap(i){const want=G.ord.length;if(i==want){G.ord.push(i);if(G.ord.length==G.w.st.length){G.qs=shuf(G.w.who);G.k=0;setTimeout(who,350)}path()}else{G.mis++;const t=$('#t'+i);t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');if(navigator.vibrate)navigator.vibrate(60);
+ const sm=document.querySelectorAll('.path small')[want];if(sm)sm.textContent='تلميح: '+G.w.st[want].place}}
+/* phase 3: who does what */
+function who(){const w=G.w,q=G.qs[G.k];window.scrollTo(0,0);const others=shuf(w.st.map(s=>s.en).filter(x=>x!=q[1])).slice(0,3);G.opts=shuf([q[1],...others]);
+ app.innerHTML=`<div class="v">${hd(50+G.k/G.qs.length*25,'3 · مين بيعمل إيه')}<div class="card"><p class="sub">مين في الرحلة…</p><h2 class="en" style="text-align:left;margin:6px 0 12px">${q[0]}?</h2><div class="guess">${G.opts.map((o,n)=>`<button class="opt" onclick="wans(${n})">${o}</button>`).join('')}</div><div id="wf"></div></div></div>`}
+function wans(n){const q=G.qs[G.k],ok=G.opts[n]==q[1];document.querySelectorAll('.opt').forEach((b,k)=>{b.style.pointerEvents='none';if(G.opts[k]==q[1])b.classList.add('ok');else if(k==n)b.classList.add('bad')});
+ if(!ok){G.mis++;const s=G.w.st.find(x=>x.en==q[1]);G.qs.push(q);$('#wf').innerHTML=`<p class="story" style="font-size:15px;margin-top:10px">افتكر المكان: <b>${s?s.place:''}</b>. ${s?s.story:''}</p><button class="btn pri w" style="margin-top:8px" onclick="G.k++;nextWho()">تمام</button>`}else setTimeout(()=>{G.k++;nextWho()},600)}
+function nextWho(){if(G.k<G.qs.length)who();else{G.k=0;G.tw=shuf(G.w.twin);twin()}}
+/* phase 4: dicot vs monocot twin */
+function twin(){const q=G.tw[G.k];window.scrollTo(0,0);G.opts=shuf([q[1],q[2]]);
+ app.innerHTML=`<div class="v">${hd(75+G.k/G.tw.length*25,'4 · التوأم')}<div class="card"><span class="place">${['tri','xy','tis','cry','mor'].includes(G.w.id)?'سؤال الختام':'التوأم التاني (Monocot أو Dicot)'}</span><h2 class="en" style="text-align:left;margin:8px 0 12px">${q[0]}:</h2><div class="guess">${G.opts.map((o,n)=>`<button class="opt" onclick="tans(${n})">${o}</button>`).join('')}</div><div id="tf"></div></div></div>`}
+function tans(n){const q=G.tw[G.k],ok=G.opts[n]==q[1];document.querySelectorAll('.opt').forEach((b,k)=>{b.style.pointerEvents='none';if(G.opts[k]==q[1])b.classList.add('ok');else if(k==n)b.classList.add('bad')});
+ if(!ok){G.mis++;G.tw.push(q);$('#tf').innerHTML=`<p class="sub" style="margin-top:10px">الصح: <b class="en">${q[1]}</b>، والتاني (<span class="en">${q[2]}</span>) ده للتوأم التاني.</p><button class="btn pri w" style="margin-top:8px" onclick="G.k++;nt()">تمام</button>`}else setTimeout(()=>{G.k++;nt()},600)}
+function nt(){if(G.k<G.tw.length)twin();else done()}
+function done(){const st=G.mis==0?3:G.mis<=3?2:1;S[G.w.id]=Math.max(S[G.w.id]||0,st);save();boom();const i=WORLDS.indexOf(G.w),nx=WORLDS[i+1];
+ app.innerHTML=`<div class="v"><div class="card res"><div class="stars" style="font-size:40px">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h2 style="margin-top:6px">خلصت ${G.w.t}</h2><p class="sub">${G.mis?'غلطت '+G.mis+' مرة، وكل غلطة رجعتلك لحد ما صححتها.':'ولا غلطة!'}</p>
+ <div class="path" style="text-align:start;margin-top:14px">${G.w.st.map((s,k)=>`<div class="f"><i>${k+1}</i><em>${s.en}</em><small>${s.place}</small></div>`).join('')}</div>
+ <p class="sub" style="margin-top:12px">اقفل عينك وامشي الطريق ده مرة في دماغك قبل ما تكمّل.</p>
+ <div style="display:grid;gap:8px;margin-top:14px">${nx?`<button class="btn pri" onclick="start('${nx.id}')">الرحلة اللي بعدها: ${nx.t}</button>`:''}<button class="btn" onclick="start('${G.w.id}')">العب نفس الرحلة تاني</button><button class="btn" onclick="home()">كل الرحلات</button></div></div></div>`}
+function boom(){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cl=['#1f8f57','#a77a17','#3b6fd8','#d63e4a','#7c3aed'];const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*13,vy:-Math.random()*12-3,r:Math.random()*6+3,c:cl[Math.random()*5|0],a:0}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.33;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<100)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+home();
+</script></body></html>
