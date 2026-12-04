@@ -151,6 +151,10 @@ textarea.ess:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
 #zv .zi .fw,#zv .zi img{width:100%!important;max-height:none!important}
 #fb{display:none}
 @media(max-width:900px){#fb:not([hidden]){display:flex;position:fixed;z-index:44;right:max(14px,env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:99px;background:var(--ink);color:var(--bg);font:700 14px var(--fd);box-shadow:0 10px 24px -8px #0008}}
+.rtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}.hearts{flex:1;text-align:center;font-size:22px;letter-spacing:4px}.hearts .h{color:var(--card3)}.hearts .h.on{color:#e0455a}
+.rsc{display:flex;flex-direction:column;align-items:flex-end}.rsc b{font:800 26px var(--fe)}.combo{font:700 12px var(--fe);color:var(--gold)}
+.tbar{height:8px;border-radius:9px;background:var(--card3);overflow:hidden;margin-bottom:12px}.tbar i{display:block;height:100%;width:100%;background:var(--ac);border-radius:9px}
+.ropts{display:grid;gap:9px}.ropts .opt{padding:14px;font-size:15px}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:80}
 .kbd{font:600 11px var(--fe);color:var(--dim)}
 @media(max-width:980px){.srch{min-width:0;width:38px;padding:0;justify-content:center}.srch span,.srch kbd{display:none}.bento{grid-template-columns:1fr 1fr}}
@@ -748,6 +752,7 @@ function home(){cur='home';nav();
   ${T("go('draw')",'draw','الرسم','34 رسمة، والـ labels اللي تكتبها على كل واحدة، وامتحان رسم بنفس شكل اللجنة: 3 أسئلة × رسمتين','go wide')}
   ${T("go('weak')",'weak','أخطائي',`${nWeak()} سؤال محفوظ. اعمل امتحان عليهم لوحدهم، واللي تجاوبه صح بيتشال`,'go wide')}
  </div>
+ <button class="go h featy" style="margin-top:14px" onclick="rushMenu()"><div class="ic">${IC.bolt}</div><div style="flex:1"><b>لعبة اعرفها بسرعة (Spot Rush)</b><span>الصورة تظهر وانت تختار اسمها قبل الوقت ما يخلص. سلاسل، ونقط مضاعفة، و3 قلوب</span></div></button>
  <h2 class="sec">إضافات</h2><p class="sub" style="margin-bottom:12px">ركّز فيها على وصف الأوراق والتشريح والفروق بين الـ Dicot والـ Monocot.</p>
  <div class="bento">
   ${T("leafLab()",'leaf','وصف الأوراق','الـ 7 صفات (Shape، Apex، Margin، Base، Venation، Surface، Texture) بأنواعها وصورها، وامتحان عليهم','go wide featy')}
@@ -840,6 +845,46 @@ window.drawPick=function(){cur='draw';nav();const D=shuf(PICS.filter(p=>p.kind==
  app.innerHTML=`<div class="view"><div class="row" style="margin-bottom:12px"><button class="btn sm" onclick="go('draw')">→ رجوع</button><button class="btn sm pri" onclick="drawPick()">6 تانيين</button></div><h1>ارسم دول على ورقة</h1><p class="sub">ارسم كل واحدة واكتب عليها الـ labels، وبعدين قارن.</p>
  <div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${D.map(dcmp).join('')}</div></div>`};
 window.fcard=function(p){return `<div class="flip" onclick="this.classList.toggle('on')"><div class="fc"><div class="face f"><img loading="lazy" src="${img(p.id)}" alt=""></div><div class="face b"><b>${esc(p.n)}</b><span>${esc(p.ar)}</span>${DLBL[p.id]?`<span class="en" style="color:var(--ac);margin-top:8px;font-size:11.5px;line-height:1.5">Labels: ${DLBL[p.id].map(esc).join(' · ')}</span>`:''}</div></div></div>`};
+
+/* ================= SPOT RUSH (game) ================= */
+let R=null,RT=0;
+function rushMenu(){cur='home';nav();window.scrollTo(0,0);const best=S.rush||{};
+ app.innerHTML=`<div class="view"><div class="row" style="margin-bottom:12px"><button class="btn sm" onclick="go('home')">→ الرئيسية</button></div>
+ <span class="eyebrow">Spot Rush</span><h1>لعبة اعرفها بسرعة</h1>
+ <p class="sub">الصورة تظهر، وانت تدوس على اسمها قبل ما الوقت يخلص. كل ما تجاوب صح ورا بعض الوقت بيقصر والنقط بتتضاعف. معاك 3 قلوب، ولو غلطت هتشوف الإجابة الصح وعلامتها، فتتعلمها على طول.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:16px">
+ ${[['all','كل السكاشن'],...[1,2,3,4,5,6,7,8].map(s=>[s,SECN[s]])].map(([k,t])=>`<button class="go" onclick="rush('${k}')"><div class="ic"><b class="en" style="font:800 17px var(--fe);color:var(--gold)">${k=='all'?'★':k}</b></div><div><b>${t.split(' · ')[1]||t}</b><span>${best[k]?'أحسن نتيجة: <b class=en>'+best[k]+'</b>':'ابدأ'}</span></div></button>`).join('')}</div></div>`}
+function rushPool(k){const ok=x=>k=='all'||x.sec==+k;const P=[];
+ FIGS.filter(ok).forEach(f=>f.labs.forEach((_,i)=>P.push({f,i})));PICS.filter(x=>ok(x)&&x.kind!='draw').forEach(p=>P.push({p}));
+ if(+k<=4||k=='all')PICS.filter(x=>ok(x)&&x.kind=='draw').forEach(p=>P.push({p}));return shuf(P)}
+function rush(k){R={k,pool:rushPool(k),i:0,score:0,streak:0,best:0,lives:3,miss:[],lock:false};rnext()}
+function rq(it){if(it.f){const q=q1fig(it.f,it.i);return {img:figHTML(it.f,it.i),a:q.a,o:q.o,why:it.f.labs[it.i].ar,id:it.f.id}}
+ const q=q1pic(it.p);return {img:`<img src="${img(it.p.id)}" style="width:100%;max-height:46vh;object-fit:contain;display:block;margin:auto;border-radius:8px" alt="">`,a:q.a,o:q.o,why:it.p.ar,id:it.p.id}}
+function rnext(){clearInterval(RT);if(R.lives<=0||R.i>=R.pool.length)return rend();
+ const q=rq(R.pool[R.i]);R.q=q;R.lock=false;const lim=Math.max(3,8-Math.floor(R.streak/3)*0.8);R.lim=lim;R.t0=performance.now();
+ const mult=1+Math.floor(R.streak/5);window.scrollTo(0,0);
+ app.innerHTML=`<div class="view rush"><div class="rtop"><button class="btn sm" onclick="clearInterval(RT);rend()">إنهاء</button>
+ <div class="hearts">${'<span class="h on">♥</span>'.repeat(R.lives)}${'<span class="h">♥</span>'.repeat(3-R.lives)}</div>
+ <div class="rsc"><b class="en">${R.score}</b>${R.streak>=3?`<span class="combo en">🔥 ${R.streak} · x${mult}</span>`:''}</div></div>
+ <div class="tbar"><i id="tb"></i></div>
+ <div class="stn"><div class="stage" style="position:relative;top:0">${q.img}</div>
+ <div><div class="qn" style="font:700 13px var(--fd);color:var(--gold);margin-bottom:8px">${R.pool[R.i].f?'اسم الجزء المنوّر؟':'دي إيه؟'}</div>
+ <div class="ropts">${q.o.map((o,n)=>`<button class="opt" id="ro${n}" onclick="rpick(${n})"><span class="L">${'ABCD'[n]}</span>${esc(o)}</button>`).join('')}</div>
+ <div id="rfb"></div></div></div></div>`;
+ document.querySelectorAll('.mk').forEach((m,j)=>{m.onclick=null;if(j!=R.pool[R.i].i)m.querySelector('span').style.opacity=.3});
+ RT=setInterval(()=>{const e=(performance.now()-R.t0)/1000,b=$('#tb');if(!b){clearInterval(RT);return}b.style.width=Math.max(0,100-e/R.lim*100)+'%';if(e>R.lim/2)b.style.background='var(--gold)';if(e>R.lim*.8)b.style.background='var(--bad)';if(e>=R.lim){clearInterval(RT);rpick(-1)}},50)}
+function rpick(n){if(R.lock)return;R.lock=true;clearInterval(RT);const q=R.q,ok=n>=0&&q.o[n]==q.a;
+ q.o.forEach((o,k)=>{const b=$('#ro'+k);if(o==q.a)b.classList.add('ok');else if(k==n)b.classList.add('bad');b.style.pointerEvents='none'});
+ const it=R.pool[R.i];if(it.f){const m=$('#mk'+it.i);if(m){m.classList.remove('tg');m.classList.add('rev')}}
+ if(ok){const e=(performance.now()-R.t0)/1000,mult=1+Math.floor(R.streak/5);R.streak++;R.best=Math.max(R.best,R.streak);R.score+=Math.round((10+Math.max(0,R.lim-e)*5)*mult);
+  if(R.streak%10==0)confetti();R.i++;setTimeout(rnext,450)}
+ else{R.streak=0;R.lives--;R.miss.push(q);const hh=document.querySelector('.hearts');if(hh)hh.innerHTML='<span class="h on">♥</span>'.repeat(R.lives)+'<span class="h">♥</span>'.repeat(3-R.lives);if(navigator.vibrate)navigator.vibrate(120);$('#rfb').innerHTML=`<div class="card" style="margin-top:10px;border-color:var(--bad)"><b style="color:var(--bad)">${n<0?'خلص الوقت.':'غلط.'}</b> الإجابة: <b class="en">${esc(q.a)}</b><p class="sub" style="margin-top:4px">${esc(q.why||'')}</p><button class="btn pri sm" style="margin-top:8px" onclick="R.i++;rnext()">${R.lives>0?'كمّل':'النتيجة'}</button></div>`;
+  R.pool.splice(Math.min(R.pool.length,R.i+6),0,R.pool[R.i])}}
+function rend(){clearInterval(RT);S.rush=S.rush||{};const nb=!S.rush[R.k]||R.score>S.rush[R.k];if(nb){S.rush[R.k]=R.score;save()}addXP(Math.round(R.score/20));if(nb&&R.score>0)confetti();
+ app.innerHTML=`<div class="view"><div class="card res"><div class="sub">${R.k=='all'?'كل السكاشن':SECN[R.k]}</div><div class="score en">${R.score}</div>
+ <p class="sub">${nb&&R.score>0?'رقم قياسي جديد!':'أحسن نتيجة: '+S.rush[R.k]} · أطول سلسلة صح: <b class="en">${R.best}</b> · عرفت <b class="en">${R.i-R.miss.length}</b> صورة</p>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" onclick="rush('${R.k}')">العب تاني</button><button class="btn" onclick="rushMenu()">سكشن تاني</button></div></div>
+ ${R.miss.length?`<h2 class="sec">اللي غلطت فيه</h2>`+R.miss.map(q=>`<div class="rvw"><img src="${img(q.id)}" alt=""><div><b class="en" style="color:var(--ok)">${esc(q.a)}</b><div class="sub" style="font-size:13px">${esc(q.why||'')}</div></div></div>`).join(''):''}</div>`}
 /* floating back + phone back gesture */
 let IGN=0;
 function backBtn(){return [...document.querySelectorAll('#app .view > .row:first-child .btn.sm, #app .view > .qtop .btn.sm')].find(b=>b.textContent.trim().startsWith('→'))}
